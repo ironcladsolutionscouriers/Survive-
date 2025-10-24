@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Columbus Emergency Food & Survival Hub</title>
+  <style>
+    :root{--accent:#0b5fff;--bg:#f6f8fb;--card:#fff;--muted:#666}
+    body{font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+    header{background:linear-gradient(90deg,#08357a 0%,#0b5fff 100%);color:#fff;padding:28px 20px}
+    .container{max-width:1100px;margin:18px auto;padding:18px}
+    h1{margin:0 0 6px;font-size:24px}
+    p.lead{margin:0;color:#e6f0ff}
+    nav .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    a.btn{background:#fff;color:var(--accent);padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(10,20,50,0.06)}
+    .list-item{border-left:4px solid var(--accent);padding:10px;margin:10px 0}
+    .small{font-size:13px;color:var(--muted)}
+    .call-link{color:var(--accent);text-decoration:none;font-weight:700}
+    .carousel{position:relative;overflow:hidden;border-radius:10px}
+    .carousel .slides{display:flex;transition:transform 400ms ease}
+    .slide{min-width:100%;padding:20px;box-sizing:border-box}
+    .slide h3{margin:0 0 8px}
+    .controls{display:flex;gap:8px;margin-top:12px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#f1f5ff;color:var(--accent);font-weight:700}
+    footer{padding:18px;text-align:center;color:var(--muted)}
+    form .row{display:flex;gap:8px}
+    input,textarea,select{width:100%;padding:10px;border:1px solid #e6eefc;border-radius:8px}
+    button{background:var(--accent);color:#fff;padding:10px 12px;border-radius:8px;border:0;cursor:pointer}
+    .resource-table{width:100%;border-collapse:collapse}
+    .resource-table th,.resource-table td{padding:8px;text-align:left;border-bottom:1px solid #eee}
+    .printable{display:none}
+    @media (max-width:980px){.grid{grid-template-columns:1fr;}.container{padding:12px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Columbus Emergency Food & Survival Hub</h1>
+      <p class="lead">Find food, stay warm, plan ahead — resources for Columbus, Ohio. Updated links and printable checklists included.</p>
+      <div class="row" style="margin-top:12px">
+        <a class="btn" href="#find-food">Find Food Now</a>
+        <a class="btn" href="#cold-resources">Cold Weather Help</a>
+        <a class="btn" href="#planning">Planning Tools</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card" id="find-food">
+        <h2>Find Food Now — Columbus Food Pantries</h2>
+        <p class="small">Official and community-maintained directories. Tap a phone number to call.</p>
+
+        <div class="list">
+          <div class="list-item">
+            <strong>City of Columbus — Food Pantry & Soup Kitchen List (PDF)</strong>
+            <div class="small">Official compiled list from Columbus Public Health.</div>
+            <div class="small"><a href="https://www.columbus.gov/files/sharedassets/city/v/1/public-health/health-resource-lists/food-pantry-2025-resource-list_2.21.2025.pdf" target="_blank">Open PDF (City of Columbus)</a></div>
+          </div>
+
+          <div class="list-item">
+            <strong>CAP4Kids — Emergency Food (Columbus)</strong>
+            <div class="small">Local curated list and walk-in pantries.</div>
+            <div class="small"><a href="https://www.cap4kids.org/columbus/food/now/" target="_blank">Visit CAP4Kids</a></div>
+          </div>
+
+          <div class="list-item">
+            <strong>FoodPantries.org — Columbus Directory</strong>
+            <div class="small">Community-maintained directory with hours & eligibility where available.</div>
+            <div class="small"><a href="https://www.foodpantries.org/ci/oh-columbus" target="_blank">See listings on FoodPantries.org</a></div>
+          </div>
+
+          <div class="list-item">
+            <strong>Lemontree / FoodHelpline</strong>
+            <div class="small">Sign up for personalized matched options and SMS support.</div>
+            <div class="small"><a href="https://www.foodhelpline.org/" target="_blank">Lemontree / FoodHelpline</a></div>
+          </div>
+
+          <div class="list-item">
+            <strong>FreeFood.org — Columbus</strong>
+            <div class="small">Crowd-sourced list of free food resources in Columbus.</div>
+            <div class="small"><a href="https://www.freefood.org/c/oh-columbus" target="_blank">FreeFood.org — Columbus</a></div>
+          </div>
+
+          <hr/>
+
+          <h3 style="margin-top:10px">Quick local example (editable)</h3>
+          <table class="resource-table" id="local-table" aria-live="polite">
+            <thead><tr><th>Name</th><th>Address</th><th>Phone</th><th>Hours</th></tr></thead>
+            <tbody>
+              <tr><td>Neighborhood Services Inc.</td><td>1950 N. Fourth St., Columbus, OH 43201</td><td><a class="call-link" href="tel:6142970592">(614) 297-0592</a></td><td>Mon-Fri 10am-12pm (call first)</td></tr>
+              <tr><td>Stowe Mission</td><td>888 Parsons Ave, Columbus, OH 43206</td><td><a class="call-link" href="tel:6144458400">(614) 445-8400</a></td><td>Check listings</td></tr>
+            </tbody>
+          </table>
+
+          <details style="margin-top:12px"><summary>Add or update a local resource (saved to your browser)</summary>
+            <form id="addResourceForm" style="margin-top:8px">
+              <div class="row"><input name="name" placeholder="Pantry name" required><input name="phone" placeholder="Phone (digits only)" required></div>
+              <div class="row" style="margin-top:8px"><input name="address" placeholder="Address" required><input name="hours" placeholder="Hours / Notes"></div>
+              <div style="margin-top:8px"><button type="submit">Save to local list</button> <button type="button" id="clearLocal">Clear saved</button></div>
+            </form>
+          </details>
+
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="carousel" aria-roledescription="carousel" id="motivation">
+          <div class="slides" id="slides">
+            <div class="slide" style="background:linear-gradient(180deg,#fff 0,#f8fbff 100%)">
+              <h3>🛑 Don’t wait for help—stock up now.</h3>
+              <p class="small">Your strength starts with preparation.</p>
+            </div>
+            <div class="slide">
+              <h3>🧊 Cold weather doesn’t care who’s ready.</h3>
+              <p class="small">Be the one who is.</p>
+            </div>
+            <div class="slide">
+              <h3>📦 Every can, every blanket, every plan counts.</h3>
+              <p class="small">Build your safety net today.</p>
+            </div>
+            <div class="slide">
+              <h3>💬 If you fail to plan, you plan to fail.</h3>
+              <p class="small">Let's change that—together.</p>
+            </div>
+            <div class="slide">
+              <h3>🧠 Smart is strong. Strong is prepared.</h3>
+              <p class="small">You’ve got this.</p>
+            </div>
+            <div class="slide">
+              <h3>🚨 Government shutdown or not—your survival is non-negotiable.</h3>
+              <p class="small">Plan for reliability.</p>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button id="prev">◀</button><button id="next">▶</button>
+          <span class="pill" id="slideIndex">1 / 6</span>
+        </div>
+
+        <hr style="margin:12px 0">
+
+        <h4>Share & Stay Updated</h4>
+        <p class="small">Share this page, sign up for updates, or submit resource corrections.</p>
+        <form id="signupForm">
+          <label class="small">Email</label>
+          <input type="email" name="email" placeholder="your@email.com" required>
+          <label class="small" style="margin-top:8px">Phone (for SMS)</label>
+          <input name="sms" placeholder="6141234567">
+          <div style="margin-top:8px"><button type="submit">Sign Up (local demo)</button></div>
+          <div class="small" style="margin-top:6px">Note: This demo saves signups to your browser only. To enable real SMS/email delivery you must connect a backend (Twilio/SendGrid) or HubSpot.</div>
+        </form>
+
+      </aside>
+    </div>
+
+    <section class="card" id="cold-resources" style="margin-top:18px">
+      <h2>Cold Weather Survival Resources</h2>
+      <p class="small">Warmth, shelter, and heating assistance in Columbus.</p>
+      <ul>
+        <li><strong>Free winter clothing & coat drives</strong> — CAP4Kids Coats & community drives. <a href="https://www.cap4kids.org/columbus/coats-4-children/" target="_blank">CAP4Kids Coats 4 Children</a>.</li>
+        <li><strong>Auntie V's Corner of Kindness</strong> — small community pantry and clothing support. <a href="https://auntievscornerofkindness.org/" target="_blank">Visit Auntie V's</a>.</li>
+        <li><strong>Emergency Heating Assistance (HEAP)</strong> — State-run energy assistance programs and application info. <a href="https://development.ohio.gov/individual/energy-assistance/1-home-energy-assistance-program" target="_blank">Apply for HEAP Ohio</a>.</li>
+      </ul>
+
+      <h3>DIY Warmth Tips</h3>
+      <ul>
+        <li>Layer with blankets, towels, and socks — trap warm air close to the body.</li>
+        <li>Use candles safely for short-term warmth and light — never leave unattended and keep away from flammable material.</li>
+        <li>Seal windows with plastic wrap, towels, or bubble wrap to reduce drafts.</li>
+        <li>Drink warm liquids and eat calorie-dense foods to help maintain body heat.</li>
+      </ul>
+
+      <h3>Shelters & Warming Centers</h3>
+      <p class="small">Call these local organizations to confirm current hours and capacity.</p>
+      <ul>
+        <li>Columbus Coalition for the Homeless / Emergency shelters — call 211 or use local directories in the City of Columbus PDF.</li>
+        <li>Local churches and community centers often open warming spaces during extreme weather; check CAP4Kids listings.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="planning" style="margin-top:18px">
+      <h2>Emergency Planning Tools (Printable)</h2>
+      <p class="small">Click to open a printer-friendly checklist. Use <strong>Print → Save as PDF</strong> to create a file.</p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+        <div class="card printable-card">
+          <h4>72-Hour Food & Water Checklist</h4>
+          <p class="small">Basic on-hand supplies for 72 hours.</p>
+          <button onclick="openPrintable('72')">Open / Print</button>
+        </div>
+        <div class="card printable-card">
+          <h4>Cold Weather Prep List</h4>
+          <p class="small">Blankets, heat sources, winter clothing.</p>
+          <button onclick="openPrintable('cold')">Open / Print</button>
+        </div>
+        <div class="card printable-card">
+          <h4>Medication & Document Organizer</h4>
+          <p class="small">What to pack and secure.</p>
+          <button onclick="openPrintable('med')">Open / Print</button>
+        </div>
+        <div class="card printable-card">
+          <h4>Local Resource Map (Printable)</h4>
+          <p class="small">Pantries, shelters & clinics (use PDF links).</p>
+          <button onclick="openPrintable('map')">Open / Print</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="small">Tip: Share the printable checklists with neighbors and pin a paper copy in your home.</div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>Submit a Resource (public demo)</h2>
+      <p class="small">This demo saves submissions to your browser only. To make it live, connect a simple server (example provided in repo notes inside this file).</p>
+      <form id="submitResource">
+        <input name="name" placeholder="Organization name" required>
+        <input name="address" placeholder="Address" required>
+        <input name="phone" placeholder="Phone">
+        <textarea name="notes" placeholder="Hours / Eligibility / Notes" rows="3"></textarea>
+        <div style="margin-top:8px"><button type="submit">Submit Resource</button></div>
+      </form>
+
+      <div id="submissions" style="margin-top:12px"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    Built for Columbus, Ohio — use responsibly. For emergency services call 911. This site is a demo; check official sources before relying on a service.
+  </footer>
+
+  <!-- Printable templates (hidden) -->
+  <div id="printArea" class="printable" aria-hidden="true"></div>
+
+  <script>
+    // Carousel logic
+    const slidesEl = document.getElementById('slides');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    const total = slides.length;
+    function show(i){
+      idx = (i + total) % total;
+      slidesEl.style.transform = `translateX(${-idx * 100}%)`;
+      document.getElementById('slideIndex').textContent = `${idx+1} / ${total}`;
+    }
+    document.getElementById('prev').addEventListener('click',()=>show(idx-1));
+    document.getElementById('next').addEventListener('click',()=>show(idx+1));
+    // Autoplay
+    setInterval(()=>show(idx+1),6000);
+
+    // Local resource add/save
+    const tableBody = document.querySelector('#local-table tbody');
+    const form = document.getElementById('addResourceForm');
+    const clearBtn = document.getElementById('clearLocal');
+    function loadLocal(){
+      const data = JSON.parse(localStorage.getItem('columbus_resources')||'[]');
+      tableBody.querySelectorAll('tr.added').forEach(n=>n.remove());
+      data.forEach(r=>{
+        const tr=document.createElement('tr');tr.classList.add('added');
+        tr.innerHTML=`<td>${r.name}</td><td>${r.address}</td><td><a class=\"call-link\" href=\"tel:${r.phone}\">${r.phone}</a></td><td>${r.hours||''}</td>`;
+        tableBody.appendChild(tr);
+      });
+    }
+    loadLocal();
+    form.addEventListener('submit',(e)=>{
+      e.preventDefault();const fd=new FormData(form);const obj={name:fd.get('name'),address:fd.get('address'),phone:fd.get('phone'),hours:fd.get('hours')};
+      const arr=JSON.parse(localStorage.getItem('columbus_resources')||'[]');arr.push(obj);localStorage.setItem('columbus_resources',JSON.stringify(arr));form.reset();loadLocal();
+      alert('Saved locally — this stays in your browser. To share publicly, export or connect a server.');
+    });
+    clearBtn.addEventListener('click',()=>{localStorage.removeItem('columbus_resources');loadLocal();});
+
+    // Signups (demo only)
+    document.getElementById('signupForm').addEventListener('submit',e=>{
+      e.preventDefault();const fd=new FormData(e.target);const email=fd.get('email'),sms=fd.get('sms');
+      const list=JSON.parse(localStorage.getItem('columbus_signups')||'[]');list.push({email,sms,date:new Date().toISOString()});localStorage.setItem('columbus_signups',JSON.stringify(list));alert('Thanks — saved locally. Connect a backend to make live.');e.target.reset();
+    });
+
+    // Submissions
+    const submitForm=document.getElementById('submitResource');
+    const submissionsDiv=document.getElementById('submissions');
+    function loadSubs(){const subs=JSON.parse(localStorage.getItem('columbus_subs')||'[]');submissionsDiv.innerHTML=subs.map(s=>`<div class=\"card\" style=\"margin-bottom:8px;\"><strong>${s.name}</strong><div class=\"small\">${s.address}</div><div class=\"small\">${s.phone||''}</div><div class=\"small\">${s.notes||''}</div></div>`).join('');}
+    submitForm.addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(submitForm);const o={name:fd.get('name'),address:fd.get('address'),phone:fd.get('phone'),notes:fd.get('notes')};const arr=JSON.parse(localStorage.getItem('columbus_subs')||'[]');arr.unshift(o);localStorage.setItem('columbus_subs',JSON.stringify(arr));submitForm.reset();loadSubs();alert('Thanks — submission saved locally.');});
+    loadSubs();
+
+    // Printable checklists generator
+    function openPrintable(which){
+      const area=document.getElementById('printArea');
+      let html='';
+      if(which==='72') html=`<h1>72-Hour Food & Water Checklist</h1><ul><li>3 days water (1 gallon per person per day)</li><li>Non-perishable food (ready-to-eat)</li><li>Manual can opener</li><li>Baby food / pet food</li><li>Disposable plates, utensils</li></ul>`;
+      if(which==='cold') html=`<h1>Cold Weather Prep List</h1><ul><li>Warm blankets & sleeping bags</li><li>Extra socks, hats & gloves</li><li>Battery-powered lights & extra batteries</li><li>Fuel/heat plan — HEAP contacts & shelter list</li></ul>`;
+      if(which==='med') html=`<h1>Medication & Document Organizer</h1><ul><li>List of prescriptions & dosages</li><li>Copy of ID, insurance cards, emergency contacts</li><li>Small waterproof bag for meds & documents</li></ul>`;
+      if(which==='map') html=`<h1>Local Resource Map — Columbus</h1><p>Use the City of Columbus PDF and local directories to mark nearby pantries, shelters & clinics.</p>`;
+      area.innerHTML=html;const w=window.open('','_blank');w.document.write('<html><head><title>Printable</title></head><body>'+html+'<p style="margin-top:20px;font-size:12px;color:#666">Generated from Columbus Emergency Food & Survival Hub</p></body></html>');w.document.close();w.print();
+    }
+
+    // Basic accessibility: keyboard control for carousel
+    document.addEventListener('keydown',(e)=>{if(e.key==='ArrowLeft') show(idx-1); if(e.key==='ArrowRight') show(idx+1)});
+  </script>
+
+</body>
+</html>
+
+
+
